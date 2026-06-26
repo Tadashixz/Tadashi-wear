@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tadashi Wear | Official Store</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="main-header">
+        <div class="logo">TADASHI WEAR</div>
+        
+        <div class="header-actions">
+            <!-- Barra de Pesquisa -->
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Buscar peças minimalistas...">
+                <button id="searchBtn" aria-label="Buscar"></button>
+            </div>
+
+            <!-- Navegação -->
+            <nav class="nav-tabs">
+                <button class="tab-link active" data-tab="inicio">Início</button>
+                <button class="tab-link" data-tab="feminino">Feminino</button>
+                <button class="tab-link" data-tab="masculino">Masculino</button>
+                <!-- Botão "Assistente IA" removido do topo, como você pediu -->
+            </nav>
+
+            <!-- Ícone do Carrinho -->
+            <div class="cart-icon" id="cartIcon" title="Ver carrinho">
+                🛒
+                <span class="cart-count" id="cartCount">0</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Conteúdo Principal + Sidebar de Anúncios -->
+    <main class="content-container">
+        
+        <!-- Coluna Principal -->
+        <div class="main-content">
+            
+            <!-- ABA INÍCIO -->
+            <section id="tab-inicio" class="tab-pane active-pane">
+                <div class="hero-banner">
+                    <div class="hero-text">
+                        <h1>ESSENTIALS COLLECTION</h1>
+                        <p>Peças atemporais e cortes minimalistas para o seu dia a dia.</p>
+                        <button class="cta-button" onclick="document.querySelector('[data-tab=feminino]').click()">Explorar Coleções</button>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin: 40px 0 20px;">
+                    <p style="color: #767676; font-size: 15px;">Navegue pelas abas acima para ver nossas coleções completas.</p>
+                </div>
+            </section>
+
+            <!-- ABA FEMININO -->
+            <section id="tab-feminino" class="tab-pane">
+                <h2 class="section-title">Coleção Feminina</h2>
+                <div class="store-grid">
+                    <div class="catalog-card" data-id="f1">
+                        <img src="camisa preta.webp" alt="Body Preto" class="product-image">
+                        <div class="product-meta">
+                            <h3 class="product-title">Body Preto</h3>
+                            <p class="product-price">R$ 159,99</p>
+                            <button class="add-to-cart-btn buy-btn">Adicionar ao Carrinho</button>
+                        </div>
+                    </div>
+                    <div class="catalog-card" data-id="f2">
+                        <img src="regata brasil.webp" alt="Regata Brasil" class="product-image">
+                        <div class="product-meta">
+                            <h3 class="product-title">Regata Brasil</h3>
+                            <p class="product-price">R$ 89,90</p>
+                            <button class="add-to-cart-btn buy-btn">Adicionar ao Carrinho</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ABA MASCULINO -->
+            <section id="tab-masculino" class="tab-pane">
+                <h2 class="section-title">Coleção Masculina</h2>
+                <div class="store-grid">
+                    <div class="catalog-card" data-id="m1">
+                        <img src="time2.webp" alt="Camisa Barcelona" class="product-image">
+                        <div class="product-meta">
+                            <h3 class="product-title">Camisa Barcelona</h3>
+                            <p class="product-price">R$ 289,90</p>
+                            <button class="add-to-cart-btn buy-btn">Adicionar ao Carrinho</button>
+                        </div>
+                    </div>
+                    <div class="catalog-card" data-id="m2">
+                        <img src="time1.webp" alt="Camisa Manchester City" class="product-image">
+                        <div class="product-meta">
+                            <h3 class="product-title">Camisa Manchester City</h3>
+                            <p class="product-price">R$ 299,90</p>
+                            <button class="add-to-cart-btn buy-btn">Adicionar ao Carrinho</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ABA ASSISTENTE IA (MODA.IA renomeada) -->
+            <section id="tab-moda-ia" class="tab-pane">
+                <div class="concierge-wrapper">
+                    <div class="concierge-sidebar">
+                        <h2>Assistente Pessoal</h2>
+                        <p class="concierge-status">Online • Pronto para o seu próximo look</p>
+                        <div class="benefit-tag">
+                            Tire dúvidas sobre caimentos, tecidos e combinações.<br>
+                            <small>Seu avatar aparece nas mensagens do chat.</small>
+                        </div>
+                    </div>
+                    <div class="concierge-chat-box">
+                        <!-- Botão de fechar o chat -->
+                        <button id="closeChatBtn" class="close-chat-btn" title="Fechar chat">×</button>
+                        
+                        <div class="chat-viewport" id="chatMessages">
+                            <!-- Mensagem inicial atualizada (sem "MODA.IA") -->
+                            <div class="bubble assistant">
+                                Olá! Sou seu assistente de estilo da Tadashi Wear. Estou aqui para te ajudar com combinações de roupas, caimentos perfeitos, tendências e looks personalizados. Como posso ajudar você hoje?
+                            </div>
+                        </div>
+                        <div class="typing-loader" id="loadingIndicator">
+                            <span class="pulse-dot"></span>
+                            <span class="pulse-dot"></span>
+                            <span class="pulse-dot"></span>
+                        </div>
+                        <div class="chat-controls">
+                            <input type="text" id="chatInput" placeholder="Fale sobre caimentos, tecidos ou looks..." autocomplete="off">
+                            <button id="sendChatBtn">Enviar</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- SIDEBAR DE PARCEIROS -->
+        <aside class="ads-sidebar">
+            <h3>Marcas que Inspiram</h3>
+            <p class="sidebar-subtitle">Nossos parceiros oficiais</p>
+
+            <div class="marquee-container">
+                <div class="marquee">
+                    <!-- Spotify -->
+                    <div class="partner-card">
+                        <div class="partner-logo spotify">
+                            <svg width="42" height="42" viewBox="0 0 24 24" fill="#1DB954">
+                                <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.42 1.56-.299.421-1.02.599-1.559.3z"/>
+                            </svg>
+                        </div>
+                        <div class="partner-info">
+                            <strong>Spotify</strong>
+                            <span>Música que define seu estilo</span>
+                        </div>
+                    </div>
+
+                    <!-- Instagram -->
+                    <div class="partner-card">
+                        <div class="partner-logo instagram">
+                            <svg width="42" height="42" viewBox="0 0 24 24" fill="url(#ig-gradient)">
+                                <defs>
+                                    <linearGradient id="ig-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#f56040"/>
+                                        <stop offset="50%" stop-color="#c13584"/>
+                                        <stop offset="100%" stop-color="#405de6"/>
+                                    </linearGradient>
+                                </defs>
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.849.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+                            </svg>
+                        </div>
+                        <div class="partner-info">
+                            <strong>Instagram</strong>
+                            <span>Estilo em cada foto</span>
+                        </div>
+                    </div>
+
+                    <!-- TikTok -->
+                    <div class="partner-card">
+                        <div class="partner-logo tiktok">
+                            <svg width="42" height="42" viewBox="0 0 24 24" fill="#000000">
+                                <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z"/>
+                            </svg>
+                        </div>
+                        <div class="partner-info">
+                            <strong>TikTok</strong>
+                            <span>Trends que viram moda</span>
+                        </div>
+                    </div>
+
+                    <!-- Repeat for infinite scroll effect -->
+                    <div class="partner-card">
+                        <div class="partner-logo spotify">
+                            <svg width="42" height="42" viewBox="0 0 24 24" fill="#1DB954">
+                                <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.42 1.56-.299.421-1.02.599-1.559.3z"/>
+                            </svg>
+                        </div>
+                        <div class="partner-info">
+                            <strong>Spotify</strong>
+                            <span>Música que define seu estilo</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+        
+    </main>
+
+    <!-- Toast de Notificação -->
+    <div class="toast-notification" id="notification"></div>
+
+    <!-- MODAL DO CARRINHO -->
+    <div id="cartModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" id="closeCartBtn">&times;</span>
+            <h2>Seu Carrinho</h2>
+            <div id="cartItems"></div>
+            <div class="cart-total">
+                <strong>Total: R$ <span id="cartTotal">0,00</span></strong>
+            </div>
+            <div class="cart-actions">
+                <button id="clearCartBtn">Limpar Carrinho</button>
+                <button id="checkoutBtn">Finalizar Compra</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE CHECKOUT -->
+    <div id="checkoutModal" class="modal">
+        <div class="modal-content" style="max-width: 560px;">
+            <span class="close-btn" id="closeCheckoutBtn">&times;</span>
+            <h2>Finalizar Compra</h2>
+            
+            <form id="checkoutForm">
+                <!-- Dados de Entrega -->
+                <h3>Informações de Entrega</h3>
+                <input type="text" id="fullName" placeholder="Nome Completo *" required>
+                
+                <div class="address-row">
+                    <input type="text" id="cep" placeholder="CEP *" maxlength="9" required>
+                    <button type="button" id="buscarCepBtn">Buscar CEP</button>
+                </div>
+                
+                <input type="text" id="street" placeholder="Rua / Logradouro *" required>
+                
+                <div class="address-row">
+                    <input type="text" id="number" placeholder="Número *" required>
+                    <input type="text" id="complement" placeholder="Complemento (opcional)">
+                </div>
+                
+                <input type="text" id="neighborhood" placeholder="Bairro">
+                
+                <div class="address-row">
+                    <input type="text" id="city" placeholder="Cidade *" required>
+                    <input type="text" id="state" placeholder="UF *" maxlength="2" required>
+                </div>
+
+                <!-- Pagamento -->
+                <h3>Forma de Pagamento</h3>
+                <div class="payment-options">
+                    <label>
+                        <input type="radio" name="paymentMethod" value="credit" checked>
+                        Cartão de Crédito
+                    </label>
+                    <label>
+                        <input type="radio" name="paymentMethod" value="pix">
+                        PIX
+                    </label>
+                </div>
+
+                <!-- Campos Cartão -->
+                <div id="creditCardFields">
+                    <input type="text" id="cardNumber" placeholder="Número do Cartão (ex: 4242 4242 4242 4242)" maxlength="19">
+                    <input type="text" id="cardName" placeholder="Nome impresso no cartão">
+                    <div class="card-row">
+                        <input type="text" id="cardExpiry" placeholder="Validade (MM/AA)" maxlength="5">
+                        <input type="text" id="cardCvv" placeholder="CVV" maxlength="4">
+                    </div>
+                </div>
+
+                <!-- Campos PIX -->
+                <div id="pixFields" style="display: none;">
+                    <div class="pix-info">
+                        <p>Utilize a chave abaixo ou escaneie o QR Code:</p>
+                        <div class="pix-key">tadashi@wear.com.br</div>
+                        <div class="qr-placeholder">📷 QR Code</div>
+                        <small>QR Code simulado para demonstração</small>
+                    </div>
+                </div>
+
+                <button type="submit" id="payBtn">Confirmar Pagamento</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Botão flutuante do Assistente (canto inferior direito - estilo "mensagem chegando") -->
+    <div id="floatingAssistant" class="floating-assistant" title="Conversar com o Assistente de Estilo">
+        <div class="ia-avatar-wrapper" style="width: 68px; height: 68px; box-shadow: 0 0 0 4px #1e40af, 0 0 20px #3b82f6, 0 0 40px rgba(59,130,246,0.7);">
+            <img src="avatar-assistente.png" alt="Assistente de Estilo" 
+                 style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 3px solid #ffffff;"
+                 onerror="this.src='https://picsum.photos/id/1005/68/68'">
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
